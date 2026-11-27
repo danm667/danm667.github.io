@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8f1d2c">
+  <meta name="description" content="寻侨乡故事，展青年担当——一楼、一批、一承诺 NFC 微研学">
+  <title>寻侨乡故事，展青年担当｜NFC微研学</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+  <style>
+    :root{--red:#a4202d;--deep:#741522;--gold:#b4853e;--ink:#312a26;--muted:#756a60;--paper:#fffdf9;--ivory:#f7f2e9;--line:#e4d8c8;--pale:#f6eaea}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:#e9e2d8;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+    button,textarea,input{font:inherit}button{cursor:pointer}a{color:inherit}.page{max-width:520px;margin:0 auto;background:var(--ivory);min-height:100vh;box-shadow:0 0 40px #39251918;padding-bottom:96px}
+    .hero{position:relative;min-height:490px;color:white;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--deep)}
+    .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,12,12,.08) 10%,rgba(55,12,18,.42) 48%,rgba(74,14,24,.96) 100%)}
+    .hero-content{position:relative;z-index:1;padding:32px 26px 30px}.eyebrow{font-size:12px;letter-spacing:3px;font-weight:600;opacity:.86}.hero h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:36px;line-height:1.38;margin:15px 0 8px;letter-spacing:2px}.hero h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:24px;margin:0 0 18px;color:#f4dca9}.hero p{font-size:14px;margin:0;opacity:.9}.hero-tag{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:5px 13px;font-size:12px;margin-bottom:16px;backdrop-filter:blur(8px)}
+    .route{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:-1px 18px 0;transform:translateY(22px);position:relative;z-index:2}.route-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 6px;text-align:center;box-shadow:0 8px 20px #4e271510}.route b{display:block;font-family:"Noto Serif SC",serif;color:var(--red);font-size:17px}.route span{font-size:11px;color:var(--muted)}
+    main{padding:50px 18px 0}.intro{text-align:center;padding:6px 12px 24px}.intro h3{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 8px}.intro p{font-size:13px;color:var(--muted);margin:0}
+    .section{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;margin:0 0 20px;box-shadow:0 10px 30px #5634230b;overflow:hidden}.section-head{display:flex;gap:13px;align-items:center;margin-bottom:16px}.num{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:white;font-family:"Noto Serif SC",serif;font-size:17px}.section h2{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1.4;margin:0;color:var(--deep)}.section .sub{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1px}.section p{font-size:14px;margin:10px 0}.section img{width:100%;display:block;border-radius:14px;border:1px solid var(--line)}.caption{font-size:11px!important;color:var(--muted);text-align:center;margin:7px 0 12px!important}
+    .fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.fact{background:var(--ivory);border-radius:12px;padding:12px}.fact b{display:block;color:var(--red);font-size:14px}.fact span{font-size:12px;color:var(--muted)}
+    .question{border-left:3px solid var(--gold);padding:4px 0 4px 13px;margin:16px 0;font-weight:600;font-size:14px}.choices{display:grid;gap:9px;margin:12px 0}.choice{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 13px;text-align:left;color:var(--ink);font-size:13px;transition:.2s}.choice.selected{border-color:var(--red);background:var(--pale);color:var(--deep);font-weight:600}.choice:before{content:"○";margin-right:9px;color:var(--gold)}.choice.selected:before{content:"●";color:var(--red)}
+    .quote{border:0;border-left:3px solid var(--red);background:var(--pale);padding:14px 15px;margin:12px 0;border-radius:0 12px 12px 0;font-family:"Noto Serif SC",serif;font-size:15px;line-height:1.9;color:var(--deep)}.quote-btn{width:100%;text-align:left;transition:.2s}.quote-btn.selected{box-shadow:0 0 0 2px var(--gold);background:#f4e7d4}
+    label.field{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px}textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;background:white;padding:12px;color:var(--ink);outline:none}textarea{min-height:86px;resize:vertical}textarea:focus,input[type=text]:focus{border-color:var(--red);box-shadow:0 0 0 3px #a4202d12}
+    .primary,.secondary,.link-btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}.primary{background:var(--red);color:white;width:100%;margin-top:12px;box-shadow:0 6px 14px #a4202d24}.primary:active{transform:translateY(1px)}.secondary{background:var(--ivory);color:var(--deep);border:1px solid var(--line)}.link-btn{background:transparent;color:var(--red);border:1px solid #a4202d44;width:100%;margin-top:10px}.small-note{font-size:11px!important;color:var(--muted);text-align:center}.done-banner{display:none;background:#edf4ec;color:#3c6b43;border-radius:12px;padding:9px 12px;font-size:12px;margin-top:10px;text-align:center}.done-banner.show{display:block}
+    .templates{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.template{border:1px solid var(--line);background:var(--ivory);color:var(--deep);border-radius:20px;padding:6px 11px;font-size:12px}.template:hover{border-color:var(--red)}
+    #cardWrap{display:none;margin-top:18px}#cardWrap.show{display:block}#promiseCard{width:100%;border-radius:16px;box-shadow:0 12px 30px #321c1c22;border:1px solid var(--line)}
+    .collective{background:linear-gradient(145deg,var(--deep),var(--red));color:white;text-align:center;border:0}.collective .section-head{justify-content:center}.collective h2{color:white}.collective p{font-family:"Noto Serif SC",serif;font-size:18px;line-height:2;color:#ffe9bc;margin:10px 0}.collective .small-note{color:#ffffffaa}
+    .sources{padding:0 8px 20px;font-size:11px;color:var(--muted)}.sources b{color:var(--ink)}.sources a{display:block;margin:5px 0;word-break:break-all;text-decoration:none;color:var(--red)}
+    .bottom{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fffdf9f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.bottom a{text-align:center;text-decoration:none;font-size:12px;color:var(--muted)}.bottom a b{display:block;color:var(--red);font-size:15px}.progress{height:3px;background:var(--line);position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(520px,100%);z-index:20}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:.35s}
+    @media(min-width:700px){.page{margin:24px auto;border-radius:24px}.hero{border-radius:24px 24px 0 0}.bottom{bottom:18px;border:1px solid var(--line);border-radius:18px;width:480px}.progress{top:24px;border-radius:24px 24px 0 0}}
+  </style>
+</head>
+<body>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="page">
+  <header class="hero">
+    <img src="https://www.jiangmen.gov.cn/img/1/1342/1342381/3192876.jpg" referrerpolicy="no-referrer" alt="开平蚬冈镇锦江里瑞石楼">
+    <div class="hero-content">
+      <div class="eyebrow">WUYI UNIVERSITY · 主题团日微研学</div>
+      <div class="hero-tag">手机碰一碰 NFC，开启侨乡故事</div>
+      <h1>寻侨乡故事<br>展青年担当</h1>
+      <h2>一楼 · 一批 · 一承诺</h2>
+      <p>读懂一座楼，品读一封批，写下一份青春担当。</p>
+    </div>
+  </header>
+  <div class="route">
+    <div class="route-item"><b>壹</b><span>瑞石楼观察</span></div>
+    <div class="route-item"><b>贰</b><span>侨批诵读</span></div>
+    <div class="route-item"><b>叁</b><span>青春承诺</span></div>
+  </div>
+  <main>
+    <div class="intro"><h3>这不是一次普通扫码</h3><p>请带着问题阅读，完成每一步小任务。<br>全部内容约需 8—10 分钟。</p></div>
+
+    <section class="section" id="building">
+      <div class="section-head"><div class="num">01</div><div><div class="sub">一座楼｜建筑里的家国</div><h2>瑞石楼：屹立故土的“第一楼”</h2></div></div>
+      <img src="https://www.jiangmen.gov.cn/img/1/1342/1342381/3192876.jpg" referrerpolicy="no-referrer" alt="瑞石楼实景">
+      <p class="caption">开平市蚬冈镇锦江里瑞石楼</p>
+      <p>瑞石楼始建于 1923 年，于 1925 年竣工。黄璧秀为保护家乡亲人而回乡建楼，建筑既采用罗马、拜占庭等西式元素，也保留岭南传统陈设与装饰。</p>
+      <div class="fact-grid"><div class="fact"><b>为什么建楼？</b><span>守护家乡亲人的生命财产安全</span></div><div class="fact"><b>为何值得读？</b><span>建筑连接着海外华侨与故土</span></div></div>
+      <a class="link-btn" href="https://www.jiangmen.gov.cn/newzjqx/qdqq/hwqq/content/post_3192876.html" target="_blank" rel="noopener">阅读瑞石楼完整故事</a>
+      <div class="question">观察任务：你找到了哪些“中西合璧”的线索？</div>
+      <div class="choices" id="buildingChoices">
+        <button class="choice" data-value="罗马穹窿顶等西式建筑元素">罗马穹窿顶等西式建筑元素</button>
+        <button class="choice" data-value="岭南传统内部陈设与祝福装饰">岭南传统内部陈设与祝福装饰</button>
+        <button class="choice" data-value="华侨把海外见闻转化为家乡建设">华侨把海外见闻转化为家乡建设</button>
+      </div>
+      <label class="field" for="buildingNote">用一句话写下你的观察</label>
+      <textarea id="buildingNote" placeholder="我从瑞石楼读懂了……"></textarea>
+      <button class="primary" onclick="finishStep(1,'buildingNote')">完成瑞石楼观察</button>
+      <div class="done-banner" id="done1">已完成：你找到了建筑背后的家国联系。</div>
+    </section>
+
+    <section class="section" id="letter">
+      <div class="section-head"><div class="num">02</div><div><div class="sub">一封批｜家书里的担当</div><h2>伍丹谷：先国而后家</h2></div></div>
+      <img src="https://media.nfnews.com/nfplus/ossfs/pic/xy/202509/03/2764410d-de85-48b5-b68e-c310f4a1f47a.jpg" referrerpolicy="no-referrer" alt="1939年伍丹谷寄回家书">
+      <p class="caption">1939 年伍丹谷寄回家书（公开报道图片）</p>
+      <p>抗战时期，台山旅美华侨伍丹谷生活并不宽裕，仍将积蓄用于购买救国公债。他的家国情怀，体现在困难处境中的真实选择。</p>
+      <div class="question">诵读任务：选出最打动你的一段，并读出声。</div>
+      <button class="quote quote-btn" data-quote="现在我们中国人，要先国而后家，然后我们的民族可能在世界上求生存。国亡家何在？">“现在我们中国人，要先国而后家，然后我们的民族可能在世界上求生存。国亡家何在？”</button>
+      <button class="quote quote-btn" data-quote="我亦欲回国充当士兵的职，为国牺牲，尽男子的骨肉为民族而争生存。">“我亦欲回国充当士兵的职，为国牺牲，尽男子的骨肉为民族而争生存。”</button>
+      <button class="quote quote-btn" data-quote="勤俭持家，诚实为人。">“勤俭持家，诚实为人。”</button>
+      <a class="link-btn" href="https://www.jiangmen.gov.cn/newzjqx/qdqq/hwqq/content/post_3417551.html" target="_blank" rel="noopener">阅读伍丹谷家书的完整报道</a>
+      <label class="field" for="letterNote">写下你的一句话批注</label>
+      <textarea id="letterNote" placeholder="这句话让我感受到……今天的我应该……"></textarea>
+      <button class="primary" onclick="finishStep(2,'letterNote')">完成侨批诵读</button>
+      <div class="done-banner" id="done2">已完成：你读到了文字背后的选择与担当。</div>
+    </section>
+
+    <section class="section" id="promise">
+      <div class="section-head"><div class="num">03</div><div><div class="sub">一承诺｜青春里的行动</div><h2>写下我的青春承诺</h2></div></div>
+      <p>承诺不必宏大，关键是具体、能够做到。可以选择一个模板，也可以写下自己的行动。</p>
+      <div class="templates">
+        <button class="template" onclick="useTemplate('我承诺认真学好专业知识，以过硬本领回应时代需要。')">勤学本领</button>
+        <button class="template" onclick="useTemplate('我承诺主动了解侨乡历史，讲好一个侨批故事，做侨乡文脉的青年传承者。')">传承文脉</button>
+        <button class="template" onclick="useTemplate('我承诺积极参加志愿服务，用所学知识服务同学、回馈家乡。')">服务家乡</button>
+        <button class="template" onclick="useTemplate('我承诺把个人理想融入国家发展，脚踏实地、不惧困难，用行动书写青春担当。')">勇担使命</button>
+      </div>
+      <label class="field" for="promiseText">我的青春承诺</label>
+      <textarea id="promiseText" maxlength="100" placeholder="我承诺……"></textarea>
+      <label class="field" for="promiseName">署名（可填写姓名、团支部或昵称）</label>
+      <input type="text" id="promiseName" maxlength="20" placeholder="________团支部 / 姓名">
+      <button class="primary" onclick="generateCard()">生成我的青春承诺卡</button>
+      <div id="cardWrap"><canvas id="promiseCard" width="1080" height="1350" aria-label="青春承诺卡"></canvas><button class="primary" onclick="downloadCard()">保存承诺卡图片</button><p class="small-note">内容仅在当前设备处理，不会上传服务器。</p></div>
+    </section>
+
+    <section class="section collective">
+      <div class="section-head"><div><div class="sub">集体口号</div><h2>让侨乡故事在青春中延续</h2></div></div>
+      <p>读懂一座楼，品读一封批，<br>讲好一个侨乡故事，<br>践行一份青春担当。</p>
+      <p class="small-note">寻侨乡故事 · 展青年担当</p>
+    </section>
+    <div class="sources"><b>公开资料来源</b><a href="https://www.jiangmen.gov.cn/newzjqx/qdqq/hwqq/content/post_3192876.html" target="_blank" rel="noopener">江门市人民政府：瑞石楼——屹立故土的“第一楼”</a><a href="https://www.jiangmen.gov.cn/newzjqx/qdqq/hwqq/content/post_3417551.html" target="_blank" rel="noopener">江门市人民政府：台山华侨伍丹谷的烽火家书</a><p>家书页面为公开原文节选，非完整家书。瑞石楼与家书史实分别来自上述公开报道。</p></div>
+  </main>
+</div>
+<nav class="bottom"><a href="#building"><b>01</b>看楼</a><a href="#letter"><b>02</b>读批</a><a href="#promise"><b>03</b>承诺</a></nav>
+<script>
+  const state={done:{1:false,2:false},quote:'',building:[]};
+  document.querySelectorAll('#buildingChoices .choice').forEach(btn=>btn.addEventListener('click',()=>{btn.classList.toggle('selected');state.building=[...document.querySelectorAll('#buildingChoices .selected')].map(x=>x.dataset.value);saveLocal()}));
+  document.querySelectorAll('.quote-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.quote-btn').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');state.quote=btn.dataset.quote;saveLocal()}));
+  function finishStep(step,id){const note=document.getElementById(id).value.trim();if(step===1&&!state.building.length){alert('请先选择至少一个观察线索。');return}if(step===2&&!state.quote){alert('请先选出最打动你的一段家书。');return}if(!note){alert('请先写下一句话，再完成任务。');document.getElementById(id).focus();return}state.done[step]=true;document.getElementById('done'+step).classList.add('show');updateProgress();saveLocal()}
+  function updateProgress(){const count=Object.values(state.done).filter(Boolean).length;document.getElementById('progressBar').style.width=(count/3*100)+'%'}
+  function useTemplate(text){document.getElementById('promiseText').value=text;document.getElementById('promiseText').focus()}
+  function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+  function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines=8){let line='',lines=[];for(const char of text){const test=line+char;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=char}else line=test}if(line)lines.push(line);lines=lines.slice(0,maxLines);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));return y+lines.length*lineHeight}
+  function generateCard(){const promise=document.getElementById('promiseText').value.trim();if(!promise){alert('请先写下你的青春承诺。');return}const name=document.getElementById('promiseName').value.trim()||'新时代青年';const canvas=document.getElementById('promiseCard'),ctx=canvas.getContext('2d');ctx.clearRect(0,0,1080,1350);ctx.fillStyle='#f8f2e8';ctx.fillRect(0,0,1080,1350);ctx.fillStyle='#8f1d2c';ctx.fillRect(0,0,1080,250);ctx.fillStyle='#b4853e';ctx.fillRect(70,308,120,8);ctx.fillStyle='#ffffff';ctx.font='500 30px "Noto Sans SC",sans-serif';ctx.fillText('寻侨乡故事 · 展青年担当',70,82);ctx.font='900 64px "Noto Serif SC",serif';ctx.fillText('我的青春承诺',70,176);ctx.fillStyle='#312a26';ctx.font='700 34px "Noto Serif SC",serif';ctx.fillText('一楼 · 一批 · 一承诺',70,380);ctx.fillStyle='#a4202d';ctx.font='700 40px "Noto Serif SC",serif';ctx.fillText('“',70,485);ctx.fillStyle='#312a26';ctx.font='600 44px "Noto Serif SC",serif';wrapText(ctx,promise,100,570,850,78,7);ctx.strokeStyle='#b4853e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(70,1110);ctx.lineTo(1010,1110);ctx.stroke();ctx.fillStyle='#741522';ctx.font='700 36px "Noto Sans SC",sans-serif';ctx.fillText(name,70,1190);ctx.fillStyle='#756a60';ctx.font='400 25px "Noto Sans SC",sans-serif';ctx.fillText('以青春之我守护侨乡文脉，以过硬本领勇担时代使命。',70,1260);document.getElementById('cardWrap').classList.add('show');document.getElementById('progressBar').style.width='100%';try{localStorage.setItem('nfc-promise',promise);localStorage.setItem('nfc-name',name)}catch(e){}setTimeout(()=>document.getElementById('cardWrap').scrollIntoView({behavior:'smooth',block:'center'}),100)}
+  function downloadCard(){const a=document.createElement('a');a.download='我的青春承诺.png';a.href=document.getElementById('promiseCard').toDataURL('image/png');a.click()}
+  function saveLocal(){try{localStorage.setItem('nfc-study',JSON.stringify({state,buildingNote:document.getElementById('buildingNote').value,letterNote:document.getElementById('letterNote').value}))}catch(e){}}
+  ['buildingNote','letterNote'].forEach(id=>document.getElementById(id).addEventListener('input',saveLocal));
+  (function restore(){try{const raw=localStorage.getItem('nfc-study');if(raw){const saved=JSON.parse(raw);Object.assign(state,saved.state);document.getElementById('buildingNote').value=saved.buildingNote||'';document.getElementById('letterNote').value=saved.letterNote||'';state.building.forEach(v=>{document.querySelector(`#buildingChoices .choice[data-value="${v}"]`)?.classList.add('selected')});if(state.quote){document.querySelectorAll('.quote-btn').forEach(x=>{if(x.dataset.quote===state.quote)x.classList.add('selected')})}[1,2].forEach(i=>{if(state.done[i])document.getElementById('done'+i).classList.add('show')});updateProgress()}document.getElementById('promiseText').value=localStorage.getItem('nfc-promise')||'';document.getElementById('promiseName').value=localStorage.getItem('nfc-name')||''}catch(e){}})();
+</script>
+</body>
+</html>
