@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8f1d2c">
+  <meta name="description" content="一碰收批，越洋来信—— NFC 侨乡微研学">
+  <title>一碰收批·越洋来信｜NFC侨乡微研学</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+  <style>
+    :root{--red:#9f2431;--deep:#681923;--gold:#a98043;--ink:#332923;--muted:#77685b;--paper:#fffaf0;--ivory:#f3ebdc;--line:#d9c8ad;--pale:#f5e7df}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:#ded4c4;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+    button,textarea,input{font:inherit}button{cursor:pointer}a{color:inherit}.page{max-width:520px;margin:0 auto;background:var(--ivory);min-height:100vh;box-shadow:0 0 40px #39251920;padding-bottom:100px}
+    .hero{position:relative;min-height:650px;padding:34px 22px 30px;overflow:hidden;color:#fff7e8;background:radial-gradient(circle at 15% 10%,#b44a4b 0,transparent 34%),linear-gradient(155deg,#7b1d29,#45151d 78%)}
+    .hero:before{content:"";position:absolute;inset:0;opacity:.13;background-image:repeating-linear-gradient(0deg,transparent 0 5px,#fff 6px 7px)}
+    .hero-inner{position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:3px;text-align:center;opacity:.8}.hero h1{font-family:"Noto Serif SC","Songti SC",serif;text-align:center;font-size:37px;line-height:1.35;letter-spacing:3px;margin:14px 0 5px}.hero-sub{text-align:center;color:#f1d39b;font-family:"Noto Serif SC",serif;font-size:19px;margin:0 0 24px;letter-spacing:5px}
+    .envelope{position:relative;height:285px;padding:34px 26px;color:var(--ink);background:linear-gradient(105deg,#f5e8cd,#fff8e9 60%,#e9d8b8);border:1px solid #dfc9a4;box-shadow:0 20px 38px #210b1055;transform:rotate(-1deg);overflow:hidden}
+    .envelope:before,.envelope:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #b8956333;transform:rotate(45deg);top:107px}.envelope:before{left:-118px}.envelope:after{right:-118px}
+    .stamp{position:absolute;right:19px;top:17px;width:65px;height:79px;border:3px dotted #9f243188;padding:7px 4px;text-align:center;color:var(--red);font-family:"Noto Serif SC",serif;font-size:12px;line-height:1.5;transform:rotate(5deg)}
+    .route{font-size:10px;letter-spacing:2px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px}.envelope h2{font-family:"Noto Serif SC",serif;color:var(--deep);font-size:31px;letter-spacing:7px;margin:25px 0 20px}.to{font-family:"Noto Serif SC",serif;font-size:14px;line-height:2}.from{text-align:right;font-size:12px;color:var(--muted);margin-top:8px}
+    .postmark{position:absolute;right:24px;bottom:30px;width:86px;height:86px;border:3px double #9f2431aa;border-radius:50%;display:grid;place-items:center;text-align:center;color:#9f2431cc;font-size:12px;line-height:1.35;transform:rotate(-17deg) scale(0);opacity:0}.opened .postmark{animation:stampIn .45s ease-out forwards}
+    .hero-copy{text-align:center;font-size:13px;margin:24px 8px 0;color:#f8e9d1}.primary,.secondary,.link-btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}.primary{background:var(--red);color:white;width:100%;margin-top:12px;box-shadow:0 6px 14px #a4202d24}.primary:active{transform:translateY(1px)}.hero .primary{background:#f1d39b;color:var(--deep);margin-top:18px;box-shadow:0 8px 20px #210b1044}.opened .open-btn{background:#fff2d4}.small-note{font-size:11px!important;color:var(--muted);text-align:center}
+    .route-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 18px;transform:translateY(20px);position:relative;z-index:2}.route-item{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 5px;text-align:center;box-shadow:0 8px 20px #4e271512}.route-item b{display:block;font-family:"Noto Serif SC",serif;color:var(--red);font-size:16px}.route-item span{font-size:11px;color:var(--muted)}
+    main{padding:48px 18px 0}.intro{text-align:center;padding:4px 10px 23px}.intro h3{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 6px}.intro p{font-size:12px;color:var(--muted);margin:0}
+    .section{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 20px;box-shadow:0 10px 30px #5634230c;overflow:hidden}.section-head{display:flex;gap:13px;align-items:center;margin-bottom:16px}.num{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:white;font-family:"Noto Serif SC",serif;font-size:17px}.section h2{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1.4;margin:0;color:var(--deep)}.section .sub{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:1px}.section p{font-size:14px;margin:10px 0}.section img{width:100%;display:block;border:1px solid var(--line);filter:sepia(.08)}.caption{font-size:11px!important;color:var(--muted);text-align:center;margin:7px 0 12px!important}
+    .letter-meta{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:9px 0;margin:12px 0;color:var(--muted);font-size:11px}.question{border-left:3px solid var(--gold);padding:3px 0 3px 12px;margin:16px 0;font-weight:600;font-size:14px}.quote{border:0;border-left:3px solid var(--red);background:var(--pale);padding:14px 15px;margin:12px 0;border-radius:0 12px 12px 0;font-family:"Noto Serif SC",serif;font-size:15px;line-height:1.9;color:var(--deep)}.quote-btn{width:100%;text-align:left;transition:.2s}.quote-btn.selected{box-shadow:0 0 0 2px var(--gold);background:#f1e2c8}
+    label.field{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px}textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffdf8;padding:12px;color:var(--ink);outline:none}textarea{min-height:96px;resize:vertical}textarea:focus,input[type=text]:focus{border-color:var(--red);box-shadow:0 0 0 3px #a4202d12}.link-btn{background:transparent;color:var(--red);border:1px solid #a4202d44;width:100%;margin-top:10px}.done-banner{display:none;background:#edf4ec;color:#3c6b43;border-radius:12px;padding:9px 12px;font-size:12px;margin-top:10px;text-align:center}.done-banner.show{display:block}
+    .templates{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.template{border:1px solid var(--line);background:var(--ivory);color:var(--deep);border-radius:20px;padding:6px 11px;font-size:12px}.template:hover{border-color:var(--red)}#cardWrap{display:none;margin-top:18px}#cardWrap.show{display:block}#replyCard{width:100%;border-radius:12px;box-shadow:0 12px 30px #321c1c22;border:1px solid var(--line)}
+    .collective{background:linear-gradient(145deg,var(--deep),var(--red));color:white;text-align:center;border:0}.collective h2{color:white}.collective p{font-family:"Noto Serif SC",serif;font-size:18px;line-height:2;color:#ffe9bc;margin:10px 0}.collective .small-note{color:#ffffffaa}.sources{padding:0 8px 20px;font-size:11px;color:var(--muted)}.sources b{color:var(--ink)}.sources a{display:block;margin:5px 0;word-break:break-all;text-decoration:none;color:var(--red)}
+    .bottom{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fffaf0f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.bottom a{text-align:center;text-decoration:none;font-size:12px;color:var(--muted)}.bottom a b{display:block;color:var(--red);font-size:15px}.progress{height:3px;background:var(--line);position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(520px,100%);z-index:20}.progress span{display:block;height:100%;width:0;background:#e0bd79;transition:.35s}
+    @keyframes stampIn{0%{transform:rotate(-17deg) scale(1.8);opacity:0}70%{transform:rotate(-17deg) scale(.92);opacity:1}100%{transform:rotate(-17deg) scale(1);opacity:1}}
+    @media(min-width:700px){.page{margin:24px auto;border-radius:24px;overflow:hidden}.bottom{bottom:18px;border:1px solid var(--line);border-radius:18px;width:480px}.progress{top:24px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.opened .postmark{animation:none;transform:rotate(-17deg) scale(1);opacity:1}}
+  </style>
+</head>
+<body>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="page" id="page">
+  <header class="hero" id="receive">
+    <div class="hero-inner">
+      <div class="eyebrow">WUYI UNIVERSITY · 主题团日微研学</div>
+      <h1>一碰收批<br>越洋来信</h1>
+      <p class="hero-sub">见字如面 · 纸短情长</p>
+      <div class="envelope">
+        <div class="stamp">1939<br>台山<br>越洋邮资</div>
+        <div class="route">SAN FRANCISCO → TAISHAN · OVERSEAS LETTER</div>
+        <h2>越洋家书</h2>
+        <div class="to">致：新时代青年<br>请亲启这封跨越山海的家书</div>
+        <div class="from">寄信人：台山旅美华侨 伍丹谷</div>
+        <div class="postmark">台山<br>抵达收讫<br>1939</div>
+      </div>
+      <p class="hero-copy">过去，侨批跨山越海抵达家乡；<br>今天，手机轻轻一碰，越洋家书再次抵达。</p>
+      <button class="primary open-btn" id="openBtn" onclick="receiveLetter()">盖上抵达邮戳，拆开家书</button>
+    </div>
+  </header>
+  <div class="route-strip"><div class="route-item"><b>壹 · 收批</b><span>盖上抵达邮戳</span></div><div class="route-item"><b>贰 · 读批</b><span>读懂家国选择</span></div><div class="route-item"><b>叁 · 回批</b><span>写下青春回音</span></div></div>
+  <main>
+    <div class="intro"><h3>这不是一次普通扫码</h3><p>你正在接收一封来自1939年的越洋侨批。<br>收批、读批、回批，全程约需8分钟。</p></div>
+
+    <section class="section" id="read">
+      <div class="section-head"><div class="num">02</div><div><div class="sub">读批｜见字如面</div><h2>伍丹谷：先国而后家</h2></div></div>
+      <div class="letter-meta"><span>寄出地：美国</span><span>抵达地：广东台山</span><span>年代：1939年</span></div>
+      <img src="https://media.nfnews.com/nfplus/ossfs/pic/xy/202509/03/2764410d-de85-48b5-b68e-c310f4a1f47a.jpg" referrerpolicy="no-referrer" alt="1939年伍丹谷寄回台山冲蒌龙华里家书">
+      <p class="caption">1939年伍丹谷寄回台山冲蒌龙华里家书（公开报道图片）</p>
+      <p>抗战时期，台山旅美华侨伍丹谷生活并不宽裕，仍将积蓄用于购买救国公债。一封越洋家书，记录着海外华侨在国难之际的真实选择。</p>
+      <div class="question">读批任务：选出最打动你的一句，并读出声。</div>
+      <button class="quote quote-btn" data-quote="现在我们中国人，要先国而后家，然后我们的民族可能在世界上求生存。国亡家何在？">“现在我们中国人，要先国而后家，然后我们的民族可能在世界上求生存。国亡家何在？”</button>
+      <button class="quote quote-btn" data-quote="我亦欲回国充当士兵的职，为国牺牲，尽男子的骨肉为民族而争生存。">“我亦欲回国充当士兵的职，为国牺牲，尽男子的骨肉为民族而争生存。”</button>
+      <button class="quote quote-btn" data-quote="勤俭持家，诚实为人。">“勤俭持家，诚实为人。”</button>
+      <a class="link-btn" href="https://www.jiangmen.gov.cn/newzjqx/qdqq/hwqq/content/post_3417551.html" target="_blank" rel="noopener">阅读伍丹谷家书的完整报道</a>
+      <label class="field" for="letterNote">给这封家书写一句批注</label>
+      <textarea id="letterNote" placeholder="这句话让我感受到……今天的我应该……"></textarea>
+      <button class="primary" onclick="finishReading()">读罢此信，留下批注</button>
+      <div class="done-banner" id="done2">读批完成：你读到了文字背后的选择与担当。</div>
+    </section>
+
+    <section class="section" id="reply">
+      <div class="section-head"><div class="num">03</div><div><div class="sub">回批｜青春回音</div><h2>给1939年的伍丹谷写封回信</h2></div></div>
+      <p>当年，他用家书回应国难；今天，请你用一封“青春回批”告诉他：山河已无恙，青年有担当。</p>
+      <div class="templates">
+        <button class="template" onclick="useTemplate('伍先生，今天的中国山河无恙。我会认真学好专业知识，以过硬本领回应时代需要。')">勤学本领</button>
+        <button class="template" onclick="useTemplate('伍先生，您牵挂的侨乡依然温暖。我会主动了解侨乡历史，讲好侨批故事，做侨乡文脉的青年传承者。')">传承文脉</button>
+        <button class="template" onclick="useTemplate('伍先生，今天的青年仍在接续担当。我会积极参加志愿服务，用所学知识服务同学、回馈家乡。')">服务家乡</button>
+        <button class="template" onclick="useTemplate('伍先生，这盛世已如您所愿。我会把个人理想融入国家发展，脚踏实地、不惧困难，用行动书写青春担当。')">勇担使命</button>
+      </div>
+      <label class="field" for="replyText">我的青春回批</label>
+      <textarea id="replyText" maxlength="160" placeholder="伍先生，今天的中国已经……作为新时代青年，我愿意……"></textarea>
+      <label class="field" for="replyName">署名（姓名、团支部或昵称）</label>
+      <input type="text" id="replyName" maxlength="20" placeholder="________团支部 / 姓名">
+      <button class="primary" onclick="generateCard()">盖上青春邮戳，生成回批卡</button>
+      <div id="cardWrap"><canvas id="replyCard" width="1080" height="1350" aria-label="青春回批卡"></canvas><button class="primary" onclick="downloadCard()">保存青春回批卡图片</button><p class="small-note">内容仅在当前设备处理，不会上传服务器。</p></div>
+    </section>
+
+    <section class="section collective">
+      <div class="section-head"><div><div class="sub">集体口号</div><h2>见字如面，青春有回音</h2></div></div>
+      <p>当年，一封侨批连着国与家；<br>今天，一次触碰续写青春担当。</p>
+      <p class="small-note">寻侨乡故事 · 展青年担当</p>
+    </section>
+    <div class="sources"><b>公开资料来源</b><a href="https://www.jiangmen.gov.cn/newzjqx/qdqq/hwqq/content/post_3417551.html" target="_blank" rel="noopener">江门市人民政府：台山华侨伍丹谷的烽火家书</a><a href="https://www.nfnews.com/content/ryep1rBpog.html" target="_blank" rel="noopener">南方+：伍丹谷家书公开报道图片</a><p>家书页面为公开原文节选，非完整家书。填写内容只保存在访问者当前设备。</p></div>
+  </main>
+</div>
+<nav class="bottom"><a href="#receive"><b>01</b>收批</a><a href="#read"><b>02</b>读批</a><a href="#reply"><b>03</b>回批</a></nav>
+<script>
+  const state={done:{1:false,2:false,3:false},quote:''};
+  document.querySelectorAll('.quote-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.quote-btn').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');state.quote=btn.dataset.quote;saveLocal()}));
+  function updateProgress(){const count=Object.values(state.done).filter(Boolean).length;document.getElementById('progressBar').style.width=(count/3*100)+'%'}
+  function receiveLetter(){state.done[1]=true;document.getElementById('page').classList.add('opened');document.getElementById('openBtn').textContent='家书已收讫，继续读批';updateProgress();saveLocal();setTimeout(()=>document.getElementById('read').scrollIntoView({behavior:'smooth'}),450)}
+  function finishReading(){const note=document.getElementById('letterNote').value.trim();if(!state.quote){alert('请先选出最打动你的一句家书。');return}if(!note){alert('请先写下一句话批注。');document.getElementById('letterNote').focus();return}state.done[2]=true;document.getElementById('done2').classList.add('show');updateProgress();saveLocal();setTimeout(()=>document.getElementById('reply').scrollIntoView({behavior:'smooth'}),300)}
+  function useTemplate(text){document.getElementById('replyText').value=text;document.getElementById('replyText').focus();saveLocal()}
+  function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines=8){let line='',lines=[];for(const char of text){const test=line+char;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=char}else line=test}if(line)lines.push(line);lines=lines.slice(0,maxLines);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));return y+lines.length*lineHeight}
+  function drawPostmark(ctx,x,y){ctx.save();ctx.translate(x,y);ctx.rotate(-.2);ctx.strokeStyle='#9f2431';ctx.fillStyle='#9f2431';ctx.lineWidth=5;ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(0,0,112,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(0,0,91,0,Math.PI*2);ctx.stroke();ctx.textAlign='center';ctx.font='700 29px "Noto Sans SC",sans-serif';ctx.fillText('青春回批',0,-20);ctx.font='500 22px "Noto Sans SC",sans-serif';ctx.fillText('台山 · 已抵达',0,22);ctx.fillText('1939 → 今天',0,58);ctx.restore()}
+  function generateCard(){const reply=document.getElementById('replyText').value.trim();if(!reply){alert('请先写下你的青春回批。');document.getElementById('replyText').focus();return}const name=document.getElementById('replyName').value.trim()||'新时代青年';const canvas=document.getElementById('replyCard'),ctx=canvas.getContext('2d');ctx.clearRect(0,0,1080,1350);ctx.fillStyle='#f5ecd9';ctx.fillRect(0,0,1080,1350);ctx.strokeStyle='#c7ad83';ctx.lineWidth=3;ctx.strokeRect(42,42,996,1266);ctx.setLineDash([12,10]);ctx.strokeRect(58,58,964,1234);ctx.setLineDash([]);ctx.fillStyle='#8f1d2c';ctx.fillRect(0,0,1080,230);ctx.fillStyle='#fff6e5';ctx.font='500 28px "Noto Sans SC",sans-serif';ctx.fillText('一碰收批 · 越洋来信',74,78);ctx.font='900 66px "Noto Serif SC",serif';ctx.fillText('青春回批',74,174);drawPostmark(ctx,868,355);ctx.fillStyle='#6e5138';ctx.font='500 28px "Noto Sans SC",sans-serif';ctx.fillText('寄给1939年的伍丹谷',74,314);ctx.fillStyle='#9f2431';ctx.fillRect(74,366,120,7);ctx.fillStyle='#332923';ctx.font='600 42px "Noto Serif SC",serif';wrapText(ctx,reply,90,500,860,72,8);ctx.strokeStyle='#b99a6a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(74,1110);ctx.lineTo(1006,1110);ctx.stroke();ctx.fillStyle='#681923';ctx.font='700 35px "Noto Sans SC",sans-serif';ctx.fillText('回批人：'+name,74,1180);ctx.fillStyle='#77685b';ctx.font='400 25px "Noto Sans SC",sans-serif';ctx.fillText(new Date().toLocaleDateString('zh-CN'),74,1235);ctx.textAlign='right';ctx.fillText('当年一封侨批连着国与家，今天一次触碰续写青春担当。',1006,1280);ctx.textAlign='left';state.done[3]=true;document.getElementById('cardWrap').classList.add('show');updateProgress();saveLocal();setTimeout(()=>document.getElementById('cardWrap').scrollIntoView({behavior:'smooth',block:'center'}),100)}
+  function downloadCard(){const a=document.createElement('a');a.download='我的青春回批.png';a.href=document.getElementById('replyCard').toDataURL('image/png');a.click()}
+  function saveLocal(){try{localStorage.setItem('nfc-letter-reply',JSON.stringify({state,note:document.getElementById('letterNote').value,reply:document.getElementById('replyText').value,name:document.getElementById('replyName').value}))}catch(e){}}
+  ['letterNote','replyText','replyName'].forEach(id=>document.getElementById(id).addEventListener('input',saveLocal));
+  (function restore(){try{const raw=localStorage.getItem('nfc-letter-reply');if(!raw)return;const saved=JSON.parse(raw);Object.assign(state,saved.state||{});document.getElementById('letterNote').value=saved.note||'';document.getElementById('replyText').value=saved.reply||'';document.getElementById('replyName').value=saved.name||'';if(state.done[1]){document.getElementById('page').classList.add('opened');document.getElementById('openBtn').textContent='家书已收讫，继续读批'}if(state.done[2])document.getElementById('done2').classList.add('show');if(state.quote){document.querySelectorAll('.quote-btn').forEach(x=>{if(x.dataset.quote===state.quote)x.classList.add('selected')})}updateProgress()}catch(e){}})();
+</script>
+</body>
+</html>
